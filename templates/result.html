@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12">
+        <div class="card">
+            <div class="mb-4 mb-md-5 pb-3 pb-md-4 border-bottom" style="border-color: var(--border-subtle) !important;">
+                <div class="text-center text-md-start mb-3 mb-md-0">
+                    <h2 class="fw-bold mb-2" style="font-size: clamp(1.5rem, 5vw, 2rem);">Session Summary</h2>
+                    <p class="text-muted mb-0" style="font-size: var(--fs-sm);">Performance analysis and progress tracking</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start mt-3">
+                    <div class="badge bg-primary d-inline-flex align-items-center" style="font-size: var(--fs-sm); padding: 10px 18px;">
+                        <i class="bi bi-calendar3 me-2"></i>{{ date }}
+                    </div>
+                    <div class="badge bg-dark d-inline-flex align-items-center" style="font-size: var(--fs-sm); padding: 10px 18px; border: 1px solid var(--border-subtle);">
+                        <i class="bi bi-activity me-2 text-gold"></i>{{ exercise_count or 0 }} Exercises
+                    </div>
+                    <div class="badge bg-dark d-inline-flex align-items-center" style="font-size: var(--fs-sm); padding: 10px 18px; border: 1px solid var(--border-subtle);">
+                        <i class="bi bi-stack me-2 text-gold"></i>{{ set_count or 0 }} Sets
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-md-none">
+                {% for row in summary %}
+                <div class="card mb-3" style="background: var(--card-bg); border: 1px solid var(--border-subtle);">
+                    <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+                        <div>
+                            <div class="fw-semibold {{ 'text-danger' if not row.valid else 'text-white' }}" style="font-size: 1rem;">
+                                <i class="bi bi-activity me-2 text-gold"></i>{{ row.name }}
+                            </div>
+                            {% if not row.valid %}
+                                <span class="badge bg-danger mt-2">Parsing failed</span>
+                            {% endif %}
+                        </div>
+                        <div>
+                            {% if not row.valid %}
+                                <span class="text-danger fw-bold small tracking-wide">CHECK FORMAT</span>
+                            {% elif 'PEAK' in row.status %}
+                                <span class="badge bg-success">
+                                    <i class="bi bi-trophy-fill me-1"></i>PEAK
+                                </span>
+                            {% elif 'CONSISTENCY' in row.status %}
+                                <span class="badge bg-info">
+                                    <i class="bi bi-check-circle-fill me-1"></i>CONSISTENCY
+                                </span>
+                            {% elif 'NEW' in row.status %}
+                                <span class="badge bg-primary">
+                                    <i class="bi bi-star-fill me-1"></i>NEW
+                                </span>
+                            {% else %}
+                                <span class="text-muted" style="opacity: 0.3;">—</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="text-muted small mb-1">Previous Best</div>
+                            <div class="text-white mono" style="font-size: 0.95rem;">
+                                {{ row.old if row.old != '-' else '—' }}
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="text-muted small mb-1">Today's Performance</div>
+                            <div class="{{ 'text-danger' if not row.valid else 'text-white' }} mono fw-semibold" style="font-size: 0.95rem;">
+                                {{ row.new }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="table-responsive d-none d-md-block">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th style="width: 35%;">Exercise</th>
+                            <th style="width: 25%;">Previous Best</th>
+                            <th style="width: 25%;">Today's Performance</th>
+                            <th style="width: 15%; text-align: right;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in summary %}
+                        <tr class="{{ 'bg-danger bg-opacity-10' if not row.valid else '' }}">
+                            <td>
+                                <div class="fw-semibold {{ 'text-danger' if not row.valid else 'text-white' }}" style="font-size: var(--fs-base);">
+                                    <i class="bi bi-activity me-2 text-gold"></i>{{ row.name }}
+                                    {% if not row.valid %}
+                                        <br><span class="badge bg-danger mt-2">PARSING FAILED</span>
+                                    {% endif %}
+                                </div>
+                            </td>
+
+                            <td class="text-muted mono" style="font-size: var(--fs-sm); font-weight: 500;">
+                                {{ row.old if row.old != '-' else '—' }}
+                            </td>
+
+                            <td class="{{ 'text-danger' if not row.valid else 'text-white' }} mono fw-semibold" style="font-size: var(--fs-base);">
+                                {{ row.new }}
+                            </td>
+
+                            <td style="text-align: right;">
+                                {% if not row.valid %}
+                                    <span class="text-danger fw-bold small tracking-wide">CHECK FORMAT</span>
+                                {% elif 'PEAK' in row.status %}
+                                    <span class="badge bg-success">
+                                        <i class="bi bi-trophy-fill me-1"></i>PEAK
+                                    </span>
+                                {% elif 'CONSISTENCY' in row.status %}
+                                    <span class="badge bg-info">
+                                        <i class="bi bi-check-circle-fill me-1"></i>CONSISTENCY
+                                    </span>
+                                {% elif 'NEW' in row.status %}
+                                    <span class="badge bg-primary">
+                                        <i class="bi bi-star-fill me-1"></i>NEW
+                                    </span>
+                                {% else %}
+                                    <span class="text-muted" style="opacity: 0.3;">—</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-5 pt-4 text-center border-top" style="border-color: var(--border-subtle) !important;">
+                <a href="/" class="btn btn-gold-outline px-5">
+                    <i class="bi bi-house-door me-2"></i>Back Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

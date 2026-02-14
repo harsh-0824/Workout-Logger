@@ -1,0 +1,3238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Workout Tracker | Elite Performance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Workout Tracker">
+
+    {% if ENABLE_CSRF %}
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    {% endif %}
+
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icons/app-icon-animated.svg') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='icons/app-icon-192.png') }}">
+
+    <style>
+        /* --- LUXURY PREMIUM THEME --- */
+        :root {
+            color-scheme: dark;
+            /* Premium Spacing System */
+            --space-xs: 8px;
+            --space-sm: 12px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 48px;
+            --space-3xl: 64px;
+
+            /* Luxury Color Palette - Dark Theme */
+            --bg-primary: #000000;              /* Pure Black - Ultimate Luxury */
+            --bg-secondary: #0A0A0A;            /* Deep Charcoal */
+            --bg-tertiary: #111111;             /* Subtle Elevation */
+            --card-bg: rgba(15, 15, 17, 0.8);   /* Glassmorphism Base */
+            --card-bg-solid: #0F0F11;           /* Solid Card */
+            
+            /* Premium Gold Palette */
+            --gold-primary: #D4AF37;            /* Classic Gold */
+            --gold-bright: #F4D03F;             /* Bright Gold Accent */
+            --gold-dark: #B5922E;               /* Darker Gold */
+            --gold-glow: rgba(212, 175, 55, 0.3);
+            --gold-subtle: rgba(212, 175, 55, 0.1);
+            
+            /* Platinum & Silver Accents */
+            --platinum: #E5E4E2;
+            --silver: #C0C0C0;
+            
+            /* Text Colors */
+            --text-primary: #FFFFFF;
+            --text-secondary: #E5E5E5;
+            --text-muted: #A1A1AA;
+            --text-subtle: #71717A;
+            
+            /* Borders & Dividers */
+            --border-primary: rgba(212, 175, 55, 0.2);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-gold: rgba(212, 175, 55, 0.4);
+            
+            /* Shadows - Premium Depth */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+            --shadow-gold: 0 8px 32px rgba(212, 175, 55, 0.25);
+            --shadow-gold-lg: 0 16px 64px rgba(212, 175, 55, 0.3);
+            
+            /* Typography Scale */
+            --fs-xs: 0.75rem;
+            --fs-sm: 0.875rem;
+            --fs-base: 1rem;
+            --fs-lg: 1.125rem;
+            --fs-xl: 1.25rem;
+            --fs-2xl: 1.5rem;
+            --fs-3xl: 1.875rem;
+            --fs-4xl: 2.25rem;
+            --fs-5xl: 3rem;
+            --fs-6xl: 3.75rem;
+            
+            /* Transitions */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- LUXURY HOTEL INSPIRED LIGHT MODE --- */
+        [data-theme="light"] {
+            color-scheme: light;
+            
+            /* Warm Luxury Backgrounds - Softer & Comfortable */
+            --bg-primary: #F5F3F0;              /* Warm Linen */
+            --bg-secondary: #F0EDE9;            /* Soft Taupe */
+            --bg-tertiary: #EBE8E4;             /* Subtle Stone */
+            --card-bg: rgba(252, 250, 247, 0.8); /* Warm Translucent */
+            --card-bg-solid: #FCFAF7;           /* Soft Cream Cards */
+            
+            /* Refined Gold Palette - Elegant Accents */
+            --gold-primary: #C9A961;            /* Classic Gold */
+            --gold-bright: #D4AF37;             /* Bright Gold Accent */
+            --gold-dark: #A68B5B;               /* Muted Gold */
+            --gold-glow: rgba(201, 169, 97, 0.2);
+            --gold-subtle: rgba(201, 169, 97, 0.06);
+            
+            /* Elegant Neutrals */
+            --platinum: #3A3A3A;                /* Deep Charcoal */
+            --silver: #707070;                  /* Soft Gray */
+            
+            /* Sophisticated Text Hierarchy */
+            --text-primary: #1A1A1A;            /* Rich Black */
+            --text-secondary: #2D2D2D;          /* Charcoal */
+            --text-muted: #707070;              /* Medium Gray */
+            --text-subtle: #9A9A9A;             /* Light Gray */
+            
+            /* Refined Borders */
+            --border-primary: rgba(201, 169, 97, 0.3);
+            --border-subtle: rgba(0, 0, 0, 0.08);
+            --border-gold: rgba(201, 169, 97, 0.4);
+            
+            /* Elegant Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --shadow-gold: 0 4px 16px rgba(201, 169, 97, 0.25);
+            --shadow-gold-lg: 0 8px 32px rgba(201, 169, 97, 0.3);
+        }
+
+        /* Light Mode Buttons - Luxury Hotel Inspired */
+        [data-theme="light"] .btn-gold-solid {
+            background: linear-gradient(135deg, #C9A961 0%, #D4AF37 100%);
+            color: #FFFFFF;
+            border: 1px solid #C9A961;
+            box-shadow: 0 4px 12px rgba(201, 169, 97, 0.3);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        [data-theme="light"] .btn-gold-solid:hover {
+            background: linear-gradient(135deg, #D4AF37 0%, #C9A961 100%);
+            color: #FFFFFF;
+            border-color: #D4AF37;
+            box-shadow: 0 6px 20px rgba(201, 169, 97, 0.4);
+            transform: translateY(-1px);
+        }
+
+        [data-theme="light"] .btn-gold-outline {
+            background: rgba(201, 169, 97, 0.05);
+            border: 1.5px solid rgba(201, 169, 97, 0.35);
+            color: #A68B5B;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        [data-theme="light"] .btn-gold-outline:hover {
+            background: rgba(201, 169, 97, 0.1);
+            border-color: #C9A961;
+            color: #A68B5B;
+            box-shadow: 0 4px 12px rgba(201, 169, 97, 0.2);
+        }
+
+        /* Light Mode Navigation */
+        [data-theme="light"] .navbar {
+            background: rgba(252, 250, 247, 0.98);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        [data-theme="light"] .nav-link:hover,
+        [data-theme="light"] .nav-link.active {
+            background: rgba(201, 169, 97, 0.08);
+        }
+
+        /* Light Mode Badges - Elegant & Consistent */
+        [data-theme="light"] .bg-primary {
+            background: linear-gradient(135deg, #C9A961 0%, #D4AF37 100%) !important;
+            color: #FFFFFF !important;
+            border: none !important;
+            font-weight: 600;
+        }
+
+        /* Replace Dark Badges with Elegant Light Alternatives */
+        [data-theme="light"] .bg-dark {
+            background: rgba(201, 169, 97, 0.12) !important;
+            color: #A68B5B !important;
+            border: 1px solid rgba(201, 169, 97, 0.3) !important;
+        }
+
+        [data-theme="light"] .badge {
+            font-weight: 600;
+        }
+
+        /* Light Mode Step Badges - Clean & Visible */
+        [data-theme="light"] .step-badge {
+            background: #F7F5F2 !important;
+            color: #707070 !important;
+            border: 1.5px solid rgba(201, 169, 97, 0.2) !important;
+            opacity: 1 !important;
+        }
+
+        [data-theme="light"] .step-badge.bg-primary {
+            background: linear-gradient(135deg, #C9A961 0%, #D4AF37 100%) !important;
+            color: #FFFFFF !important;
+            border: none !important;
+            opacity: 1 !important;
+        }
+
+        [data-theme="light"] .step-badge-link {
+            opacity: 1 !important;
+        }
+
+        /* Dark Mode Step Badges - Consistent Styling */
+        [data-theme="dark"] .step-badge {
+            background: rgba(255, 255, 255, 0.05) !important;
+            color: var(--text-muted) !important;
+            border: 1.5px solid var(--border-subtle) !important;
+            opacity: 1 !important;
+        }
+
+        [data-theme="dark"] .step-badge.bg-primary {
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-bright) 100%) !important;
+            color: #FFFFFF !important;
+            border: none !important;
+            opacity: 1 !important;
+        }
+
+        [data-theme="dark"] .step-badge-link {
+            opacity: 1 !important;
+        }
+
+        /* Light Mode Text Gold */
+        [data-theme="light"] .text-gold {
+            color: #C9A961 !important;
+        }
+
+        /* Light Mode Stat Values */
+        [data-theme="light"] .stat-value {
+            background: linear-gradient(135deg, #C9A961 0%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        /* Light Mode Hover Effects */
+        [data-theme="light"] .hover-gold:hover {
+            color: #C9A961 !important;
+        }
+
+        /* Light Mode Recent Workout Items */
+        [data-theme="light"] .recent-workout-item {
+            background: #FCFAF7;
+            border: 1px solid var(--border-subtle);
+        }
+
+        [data-theme="light"] .recent-workout-item:hover {
+            background: rgba(201, 169, 97, 0.06);
+            border-color: rgba(201, 169, 97, 0.25);
+            box-shadow: 0 2px 8px rgba(201, 169, 97, 0.15);
+        }
+
+        [data-theme="light"] .recent-workout-title {
+            color: #1A1A1A !important;
+            font-weight: 600;
+        }
+
+        [data-theme="light"] .recent-workout-date {
+            color: #707070 !important;
+        }
+
+        /* Light Mode Shortcut Keys */
+        [data-theme="light"] .shortcut-key {
+            background: rgba(201, 169, 97, 0.08);
+            border: 1px solid rgba(201, 169, 97, 0.3);
+            color: #A68B5B;
+            font-weight: 600;
+        }
+
+        /* Light Mode Table Hovers */
+        [data-theme="light"] .table tbody tr:hover {
+            background: rgba(201, 169, 97, 0.04);
+        }
+
+        [data-theme="light"] .table thead th {
+            background: rgba(201, 169, 97, 0.06);
+            font-weight: 600;
+        }
+
+        /* Light Mode Card Hovers */
+        [data-theme="light"] .card {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="light"] .card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(201, 169, 97, 0.2);
+        }
+
+        /* Light Mode Mobile Header Elements */
+        [data-theme="light"] .mobile-header-btn {
+            background: rgba(201, 169, 97, 0.08);
+            border: 1px solid rgba(201, 169, 97, 0.3);
+            color: #A68B5B;
+            font-weight: 600;
+        }
+
+        [data-theme="light"] .brand-mark {
+            color: #C9A961;
+            background: rgba(201, 169, 97, 0.08);
+            border: 1px solid rgba(201, 169, 97, 0.3);
+            font-weight: 600;
+        }
+
+        /* Light Mode Form Inputs */
+        [data-theme="light"] .form-control,
+        [data-theme="light"] .form-select {
+            background: #FFFFFF;
+            color: #1A1A1A;
+            border-color: var(--border-subtle);
+        }
+
+        [data-theme="light"] .form-control::placeholder {
+            color: #9A9A9A;
+        }
+
+        [data-theme="light"] .form-control:focus,
+        [data-theme="light"] .form-select:focus {
+            background: #FFFFFF;
+            color: #1A1A1A;
+            border-color: #C9A961;
+            box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.15), var(--shadow-sm);
+        }
+
+        /* Light Mode Icons */
+        [data-theme="light"] .bi-gear,
+        [data-theme="light"] .bi-person-circle,
+        [data-theme="light"] .retrieve-icon {
+            opacity: 0.75 !important;
+            color: #C9A961 !important;
+        }
+
+        /* Light Mode Admin File Button */
+        [data-theme="light"] .admin-file-button {
+            background: linear-gradient(135deg, rgba(201, 169, 97, 0.12), rgba(201, 169, 97, 0.06));
+            border: 1px solid rgba(201, 169, 97, 0.35);
+            color: #A68B5B;
+            font-weight: 600;
+        }
+
+        /* Light Mode Scrollbar */
+        [data-theme="light"] .recent-workouts-list::-webkit-scrollbar-thumb,
+        [data-theme="light"] .workout-history-list::-webkit-scrollbar-thumb {
+            background: rgba(201, 169, 97, 0.3);
+        }
+
+        /* Light Mode Loading Shimmer */
+        [data-theme="light"] .loading-shimmer {
+            background: linear-gradient(
+                90deg,
+                rgba(201, 169, 97, 0.03) 0%,
+                rgba(201, 169, 97, 0.08) 50%,
+                rgba(201, 169, 97, 0.03) 100%
+            );
+        }
+
+        /* Light Mode Link Underlines */
+        [data-theme="light"] a {
+            color: #A68B5B;
+            font-weight: 500;
+        }
+
+        [data-theme="light"] a:hover {
+            color: #C9A961;
+        }
+
+        /* Light Mode Exercise Cards - Elegant Design */
+        [data-theme="light"] .exercise-card-link,
+        [data-theme="light"] .list-group-item.bg-dark {
+            background: #FCFAF7 !important;
+            border: 1px solid var(--border-subtle) !important;
+        }
+
+        [data-theme="light"] .exercise-card-link:hover,
+        [data-theme="light"] .list-group-item.bg-dark:hover {
+            background: rgba(201, 169, 97, 0.08) !important;
+            border-color: rgba(201, 169, 97, 0.25) !important;
+            box-shadow: 0 2px 8px rgba(201, 169, 97, 0.15);
+        }
+
+        [data-theme="light"] .exercise-card-link .text-white,
+        [data-theme="light"] .list-group-item.bg-dark .text-white,
+        [data-theme="light"] .card .text-white {
+            color: #1A1A1A !important;
+        }
+
+        [data-theme="light"] .exercise-card-link .text-muted,
+        [data-theme="light"] .list-group-item.bg-dark .text-muted {
+            color: #707070 !important;
+        }
+
+        /* Light Mode Admin Cards */
+        [data-theme="light"] .card .text-white {
+            color: #1A1A1A !important;
+        }
+
+        /* Light Mode Chart Container */
+        [data-theme="light"] .chart-container {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        /* Light Mode Alert Boxes */
+        [data-theme="light"] .alert-warning {
+            background: var(--gold-subtle) !important;
+            border-color: var(--border-gold) !important;
+            color: var(--text-primary) !important;
+        }
+
+        /* --- BASE STYLES - LUXURY FOUNDATION --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            background-color: var(--bg-primary);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-weight: 400;
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Subtle animated background gradient */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, var(--gold-subtle) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, var(--gold-subtle) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: subtlePulse 20s ease-in-out infinite;
+        }
+
+        @keyframes subtlePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Typography Hierarchy */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+            color: var(--text-primary);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: var(--fs-5xl); font-weight: 700; }
+        h2 { font-size: var(--fs-4xl); }
+        h3 { font-size: var(--fs-3xl); }
+        h4 { font-size: var(--fs-2xl); }
+        h5 { font-size: var(--fs-xl); }
+        h6 { font-size: var(--fs-lg); }
+
+        /* Premium Text Colors */
+        .text-muted, .small { 
+            color: var(--text-muted) !important; 
+        }
+        
+        .text-gold {
+            color: var(--gold-primary) !important;
+        }
+        
+        .text-platinum {
+            color: var(--platinum) !important;
+        }
+
+        /* --- PREMIUM BUTTONS - LUXURY INTERACTIONS --- */
+        .btn {
+            border-radius: 12px;
+            padding: 16px 32px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .settings-action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+            line-height: 1.2;
+        }
+
+
+        .btn {
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-gold-solid {
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-bright) 100%);
+            color: #000000;
+            border: 1px solid var(--gold-primary);
+            box-shadow: var(--shadow-gold);
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-gold-solid:hover {
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-primary) 100%);
+            color: #000000;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-gold-lg);
+            border-color: var(--gold-bright);
+        }
+
+        .btn-gold-solid:active {
+            transform: translateY(0);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .btn-icon-center {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        .btn-icon-center .btn-icon-slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-icon-center .btn-icon-spacer {
+            display: none;
+        }
+
+        .btn-gold-outline {
+            background: rgba(212, 175, 55, 0.05);
+            border: 2px solid var(--border-gold);
+            color: var(--gold-primary);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-gold-outline:hover {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: var(--gold-primary);
+            color: var(--gold-bright);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-gold-outline:active {
+            transform: translateY(0);
+        }
+
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: 0.8125rem;
+        }
+
+        @media (max-width: 576px) {
+            .btn {
+                min-height: 48px;
+            }
+
+            .btn-sm {
+                min-height: 44px;
+                padding: 10px 18px;
+            }
+        }
+
+        /* --- PREMIUM CARDS - GLASSMORPHISM --- */
+        .card {
+            background: var(--card-bg-solid);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-xl);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+
+        .card.interactive-card {
+            cursor: pointer;
+        }
+
+        .card.interactive-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--border-gold);
+        }
+
+        .exercise-card-link:hover {
+            transform: translateX(4px);
+            border-color: var(--gold-primary) !important;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+        }
+
+        .global-loader {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-base);
+            z-index: 2000;
+        }
+
+        body.is-loading {
+            cursor: progress;
+        }
+
+        body.is-loading .global-loader {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .global-loader-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 24px 28px;
+            border-radius: 20px;
+            background: var(--card-bg-solid);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .global-loader-ring {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 3px solid rgba(212, 175, 55, 0.2);
+            border-top-color: var(--gold-primary);
+            animation: loader-spin 0.9s linear infinite;
+        }
+
+        .global-loader-text {
+            font-size: var(--fs-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.35em;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        @keyframes loader-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                var(--gold-primary) 50%, 
+                transparent 100%);
+            opacity: 0.3;
+        }
+
+        .card:hover {
+            border-color: var(--border-primary);
+            box-shadow: var(--shadow-lg), 0 0 40px rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .shadow-lg {
+            box-shadow: var(--shadow-lg) !important;
+        }
+
+        /* --- LUXURY FORMS --- */
+        .form-control, .form-select {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: var(--fs-base);
+            transition: all var(--transition-base);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: var(--card-bg-solid);
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 3px var(--gold-subtle), var(--shadow-md);
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: var(--text-subtle);
+            opacity: 0.6;
+        }
+
+        textarea.form-control {
+            min-height: 200px;
+            resize: vertical;
+            font-family: 'SF Mono', 'Menlo', 'Monaco', monospace;
+            line-height: 1.6;
+        }
+
+        /* --- PREMIUM TABLES --- */
+        .table {
+            --bs-table-bg: transparent;
+            width: 100%;
+            margin-bottom: 0;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .table thead th {
+            font-size: var(--fs-xs);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            border-bottom: 2px solid var(--border-subtle);
+            padding: 20px 16px;
+            font-weight: 600;
+            background: rgba(212, 175, 55, 0.03);
+        }
+
+        .table tbody tr {
+            transition: all var(--transition-fast);
+        }
+
+        .table tbody tr:hover {
+            background: rgba(212, 175, 55, 0.05);
+            transform: scale(1.01);
+        }
+
+        .table td {
+            vertical-align: middle;
+            padding: 20px 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Premium Badges */
+        .badge {
+            padding: 8px 14px;
+            font-size: var(--fs-xs);
+            letter-spacing: 1px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+        }
+
+        .bg-success {
+            background: rgba(16, 185, 129, 0.15) !important;
+            color: #10b981 !important;
+            border-color: rgba(16, 185, 129, 0.3) !important;
+        }
+
+        .bg-info {
+            background: rgba(59, 130, 246, 0.15) !important;
+            color: #3b82f6 !important;
+            border-color: rgba(59, 130, 246, 0.3) !important;
+        }
+
+        .bg-primary {
+            background: rgba(212, 175, 55, 0.15) !important;
+            color: var(--gold-primary) !important;
+            border-color: var(--border-gold) !important;
+        }
+
+        .bg-danger {
+            background: rgba(239, 68, 68, 0.15) !important;
+            color: #ef4444 !important;
+            border-color: rgba(239, 68, 68, 0.3) !important;
+        }
+
+        /* --- LUXURY NAVIGATION --- */
+        .navbar {
+            padding: var(--space-xl) 0;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border-subtle);
+            position: relative;
+            z-index: 100;
+        }
+
+        .navbar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                var(--gold-primary) 50%, 
+                transparent 100%);
+            opacity: 0.2;
+        }
+
+        .nav-link {
+            color: var(--text-muted) !important;
+            font-size: var(--fs-sm);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            transition: all var(--transition-base);
+            position: relative;
+            padding: 8px 16px !important;
+            border-radius: 8px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: width var(--transition-base);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--gold-primary) !important;
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 60%;
+        }
+
+        /* --- PREMIUM FOOTER --- */
+        .footer {
+            margin-top: auto;
+            padding: var(--space-2xl) 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: var(--fs-sm);
+            border-top: 1px solid var(--border-subtle);
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                var(--gold-primary) 50%, 
+                transparent 100%);
+            opacity: 0.2;
+        }
+
+        /* --- PREMIUM ALERTS --- */
+        .flash-stack {
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .alert {
+            border-radius: 14px;
+            border: 1px solid transparent;
+            padding: 14px 18px;
+            margin-bottom: var(--space-md);
+            font-size: var(--fs-sm);
+            line-height: 1.5;
+            animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            word-break: break-word;
+        }
+
+        .alert::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: currentColor;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .alert-error, .alert-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        .alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+
+        .btn-close {
+            filter: invert(1);
+            opacity: 0.7;
+            margin-left: 12px;
+        }
+
+        .btn-close:hover {
+            opacity: 1;
+        }
+
+        /* --- PREMIUM STAT CARDS --- */
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: var(--space-xl);
+            text-align: center;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recent-workouts-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--gold-subtle) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .admin-stat-card {
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .admin-stat-card .stat-label {
+            min-height: 2.4em;
+        }
+
+        .admin-app-icon-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .admin-app-icon-header {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .admin-app-icon-row {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .admin-app-icon-preview {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            padding: 0;
+            border-radius: 20px;
+            border: 1px solid var(--border-subtle);
+            background: var(--card-bg-solid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .admin-app-icon-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            object-fit: cover;
+            object-position: center;
+            background: var(--card-bg-solid);
+            display: block;
+        }
+
+        .admin-app-icon-placeholder {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            border: 1px dashed rgba(212, 175, 55, 0.35);
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 2px;
+            background: var(--card-bg);
+            text-transform: uppercase;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .admin-app-icon-field {
+            max-width: 360px;
+        }
+
+        .admin-file-control {
+            position: relative;
+        }
+
+        .admin-file-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .admin-file-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: var(--card-bg);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            box-shadow: var(--shadow-sm);
+            width: 100%;
+        }
+
+        .admin-file-button {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.32), rgba(212, 175, 55, 0.1));
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            color: var(--gold-primary);
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+            font-size: 0.7rem;
+        }
+
+        .admin-file-name {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .admin-file-control:hover .admin-file-label {
+            border-color: rgba(212, 175, 55, 0.35);
+        }
+
+        @media (max-width: 768px) {
+            .admin-dashboard-header {
+                align-items: center !important;
+                text-align: center;
+                justify-content: center !important;
+            }
+
+            .admin-dashboard-header > div {
+                width: 100%;
+            }
+
+            .admin-dashboard-header p {
+                margin-left: auto;
+                margin-right: auto;
+                max-width: 320px;
+            }
+
+            .admin-back-btn {
+                width: 100%;
+                max-width: none;
+                margin-left: auto;
+                margin-right: auto;
+                justify-content: center;
+                text-align: center;
+                align-self: stretch;
+                position: relative;
+                gap: 0;
+                display: flex;
+            }
+
+            .admin-back-btn i {
+                position: absolute;
+                left: 18px;
+            }
+
+            .admin-back-text {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding: 0 28px;
+            }
+
+            .admin-user-management {
+                width: 100%;
+                align-items: center !important;
+                text-align: center;
+                gap: var(--space-sm);
+                justify-content: center !important;
+            }
+
+            .admin-user-management > div {
+                width: 100%;
+            }
+
+            .admin-user-management p {
+                margin-left: auto;
+                margin-right: auto;
+                max-width: 320px;
+                font-size: 0.85rem;
+                line-height: 1.5;
+            }
+
+            .admin-user-management h4 {
+                font-size: 1.1rem;
+            }
+
+            .admin-user-management form {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+            }
+
+            .admin-user-management .btn {
+                width: 100%;
+                max-width: 260px;
+                justify-content: center;
+            }
+        }
+
+        .stat-value {
+            font-size: var(--fs-5xl);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-bright) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-sm);
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-label {
+            font-size: var(--fs-xs);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- PREMIUM RECENT WORKOUTS --- */
+        .dashboard-main-card {
+            overflow: visible;
+            min-height: 520px !important;
+        }
+
+        .profile-header-section {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .recent-workouts-card {
+            overflow: hidden;
+        }
+
+        @media (max-width: 991px) {
+            .recent-workouts-card {
+                max-height: 60vh;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .recent-workouts-card {
+                height: auto;
+                max-height: none;
+            }
+
+            .recent-workouts-list {
+                --recent-item-height: 96px;
+                --recent-item-gap: 12px;
+                height: calc(4 * var(--recent-item-height) + 3 * var(--recent-item-gap));
+                max-height: calc(4 * var(--recent-item-height) + 3 * var(--recent-item-gap));
+                overflow-y: auto;
+                display: flex;
+                flex-direction: column;
+                gap: var(--recent-item-gap);
+                min-height: 0;
+            }
+
+            .recent-workout-item {
+                min-height: var(--recent-item-height);
+                max-height: var(--recent-item-height);
+                margin-bottom: 0;
+                display: flex;
+                align-items: center;
+                padding: 14px 16px !important;
+                overflow: hidden;
+            }
+
+            .recent-workout-body {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                justify-content: center;
+            }
+
+            .recent-workout-title {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                line-clamp: 2;
+                overflow: hidden;
+                line-height: 1.15;
+                max-height: calc(1.15em * 2);
+                word-break: break-word;
+            }
+
+            .recent-workout-date {
+                display: block;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .recent-workout-item > div {
+                width: 100%;
+                min-width: 0;
+                overflow: hidden;
+            }
+        }
+
+        .recent-workouts-list {
+            overflow-y: auto;
+            padding-right: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+        }
+
+        .profile-avatar {
+            width: clamp(5rem, 12vw, 6.5rem);
+            height: clamp(5rem, 12vw, 6.5rem);
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-gold);
+            box-shadow: var(--shadow-gold-lg);
+            background: var(--gold-subtle);
+        }
+
+        .recent-workout-item {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .recent-workouts-list.is-scrolling .recent-workout-item {
+            pointer-events: none;
+        }
+
+        .recent-workouts-list .recent-workout-item {
+            margin-bottom: 0;
+        }
+
+        .recent-workouts-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .recent-workouts-list::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.35);
+            border-radius: 999px;
+        }
+
+        /* --- WORKOUT HISTORY PAGE --- */
+        .workout-history-card {
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .workout-history-list {
+            overflow-y: auto;
+            padding-right: 4px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        @media (min-width: 992px) {
+            .workout-history-card {
+                max-height: 92vh;
+            }
+        }
+
+        .workout-history-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .workout-history-list::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.35);
+            border-radius: 999px;
+        }
+
+        .recent-workout-item {
+            padding: var(--space-md) var(--space-lg);
+            background: var(--card-bg);
+            border: 1px solid transparent;
+            border-radius: 12px;
+            margin-bottom: var(--space-sm);
+            transition: all var(--transition-base);
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .recent-workout-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gold-primary);
+            transform: scaleY(0);
+            transition: transform var(--transition-base);
+        }
+
+        .recent-workout-item:hover {
+            background: rgba(212, 175, 55, 0.08);
+            border-color: var(--border-primary);
+            transform: translateX(4px);
+        }
+
+        .recent-workout-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        /* --- UTILITY CLASSES --- */
+        .hover-gold {
+            transition: color var(--transition-base);
+        }
+
+        .hover-gold:hover {
+            color: var(--gold-primary) !important;
+        }
+
+        .tracking-wide {
+            letter-spacing: 0.1em;
+        }
+
+        .mono {
+            font-family: 'SF Mono', 'Menlo', 'Monaco', monospace;
+        }
+
+        .shortcut-key {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 32px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold-primary);
+            font-family: 'SF Mono', 'Menlo', 'Monaco', monospace;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Container adjustments */
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .app-content {
+            padding-top: 24px;
+        }
+
+        /* --- RESPONSIVE DESIGN - PREMIUM MOBILE EXPERIENCE --- */
+        
+        /* Mobile First - Base Mobile Styles */
+        @media (max-width: 576px) {
+            :root {
+                --fs-5xl: 2.25rem;
+                --fs-4xl: 1.875rem;
+                --fs-3xl: 1.5rem;
+                --fs-2xl: 1.25rem;
+                --space-2xl: 24px;
+                --space-3xl: 32px;
+            }
+
+            body {
+                font-size: 15px;
+            }
+
+            body::after {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: env(safe-area-inset-top);
+                background: var(--bg-primary);
+                z-index: 101;
+                pointer-events: none;
+            }
+
+            .container {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .app-content {
+                padding-top: 16px;
+            }
+
+            /* Mobile Cards */
+            .card {
+                padding: var(--space-lg);
+                border-radius: 20px;
+                margin-bottom: var(--space-lg);
+            }
+
+            /* Mobile Buttons - Larger Touch Targets */
+            .btn {
+                padding: 16px 28px;
+                font-size: 0.875rem;
+                min-height: 48px; /* iOS recommended touch target */
+                border-radius: 14px;
+            }
+
+            .btn-sm {
+                padding: 14px 22px;
+                min-height: 44px;
+            }
+
+            /* Mobile Typography */
+            h1 { 
+                font-size: var(--fs-4xl);
+                line-height: 1.1;
+                margin-bottom: var(--space-md);
+            }
+            h2 { 
+                font-size: var(--fs-3xl);
+                line-height: 1.2;
+                margin-bottom: var(--space-md);
+            }
+            h3 { 
+                font-size: var(--fs-2xl);
+                line-height: 1.3;
+                margin-bottom: var(--space-sm);
+            }
+
+            /* Mobile Header */
+            .mobile-header {
+                background: var(--bg-primary);
+                border-bottom: 1px solid var(--border-subtle);
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                backdrop-filter: blur(12px);
+                padding-top: env(safe-area-inset-top);
+            }
+
+            .mobile-header-inner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 14px 0;
+                flex-wrap: wrap;
+                row-gap: 8px;
+            }
+
+            .mobile-brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .brand-mark {
+                width: 32px;
+                height: 32px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                font-size: 0.75rem;
+                color: var(--gold-primary);
+                background: rgba(212, 175, 55, 0.12);
+                border: 1px solid rgba(212, 175, 55, 0.35);
+            }
+
+            .brand-text {
+                display: flex;
+                flex-direction: column;
+                line-height: 1.05;
+            }
+
+            .brand-title {
+                font-size: 0.95rem;
+                font-weight: 700;
+                letter-spacing: 0.2px;
+                color: var(--text-primary);
+            }
+
+            .brand-subtitle {
+                font-size: 0.7rem;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: var(--text-muted);
+            }
+
+            .mobile-header-actions {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                row-gap: 6px;
+            }
+
+            .mobile-header-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 7px 16px;
+                font-size: 0.72rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.9px;
+                background: rgba(212, 175, 55, 0.08);
+                border: 1px solid rgba(212, 175, 55, 0.25);
+                color: var(--gold-primary);
+                border-radius: 999px;
+            }
+
+            @media (max-width: 420px) {
+                .mobile-header-btn span {
+                    display: none;
+                }
+            }
+
+            .mobile-header-btn i {
+                font-size: 0.95rem;
+            }
+
+            /* Mobile Bottom Navigation */
+            body {
+                padding-bottom: 80px;
+            }
+
+            .mobile-bottom-nav {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: var(--card-bg-solid);
+                border-top: 1px solid var(--border-subtle);
+                padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+                box-shadow: var(--shadow-lg);
+                z-index: 100;
+                backdrop-filter: blur(12px);
+            }
+
+            .mobile-nav-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                padding: 8px 12px;
+                color: var(--text-muted);
+                text-decoration: none;
+                transition: all var(--transition-base);
+                border-radius: 12px;
+                min-width: 70px;
+            }
+
+            .mobile-nav-item i {
+                font-size: 1.5rem;
+            }
+
+            .mobile-nav-item span {
+                font-size: 0.7rem;
+                font-weight: 500;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .mobile-nav-item:hover,
+            .mobile-nav-item:active {
+                color: var(--gold-primary);
+                background: rgba(212, 175, 55, 0.1);
+            }
+
+            /* Mobile Stat Cards - Reduced Size */
+            .stat-card {
+                padding: var(--space-md);
+                border-radius: 14px;
+                min-height: 110px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .stat-value {
+                font-size: var(--fs-3xl);
+                margin-bottom: var(--space-xs);
+            }
+
+            .stat-label {
+                font-size: 0.65rem;
+                line-height: 1.2;
+            }
+
+            .admin-stat-card {
+                padding: var(--space-sm);
+                min-height: 90px;
+            }
+
+            .admin-stat-card .stat-value {
+                font-size: var(--fs-2xl);
+            }
+
+            .admin-stat-card .stat-label {
+                min-height: 2em;
+                font-size: 0.6rem;
+            }
+
+            .admin-app-icon-header {
+                align-items: flex-start;
+            }
+
+            .admin-app-icon-row {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                text-align: center;
+            }
+
+            .admin-app-icon-field {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .admin-app-icon-btn {
+                width: 100%;
+            }
+
+            .admin-app-icon-preview {
+                width: 88px;
+                height: 88px;
+                border-radius: 20px;
+                padding: 0;
+            }
+
+            .admin-app-icon-image {
+                border-radius: 20px;
+            }
+
+            .admin-file-input {
+                width: 100%;
+                text-align: left;
+            }
+
+            .admin-dashboard-header {
+                align-items: center !important;
+                text-align: center;
+            }
+
+            .admin-dashboard-header > div {
+                width: 100%;
+            }
+
+            .admin-dashboard-header p {
+                margin-left: auto;
+                margin-right: auto;
+                max-width: 320px;
+            }
+
+            .admin-back-btn {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+                align-self: center;
+                margin-left: auto;
+                margin-right: auto;
+                max-width: none;
+                display: flex;
+                position: relative;
+                gap: 0;
+            }
+
+            .admin-back-btn i {
+                position: absolute;
+                left: 18px;
+            }
+
+            .admin-back-text {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding: 0 28px;
+            }
+
+            .admin-user-management {
+                width: 100%;
+                align-items: center !important;
+                text-align: center;
+                gap: var(--space-sm);
+            }
+
+            .admin-user-management > div {
+                width: 100%;
+            }
+
+            .admin-user-management p {
+                margin-left: auto;
+                margin-right: auto;
+                max-width: 320px;
+            }
+
+            .admin-user-management form {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+            }
+
+            .admin-user-management .btn {
+                width: 100%;
+                max-width: 260px;
+                justify-content: center;
+            }
+
+            .settings-action-btn {
+                min-height: 68px;
+                padding: 14px 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                line-height: 1.2;
+                gap: 6px;
+                flex-direction: column;
+            }
+
+            /* Mobile Forms */
+            .form-control, .form-select {
+                padding: 16px 18px;
+                font-size: 16px; /* Prevents zoom on iOS */
+                min-height: 48px;
+                border-radius: 14px;
+            }
+
+            textarea.form-control {
+                min-height: 200px;
+                font-size: 14px;
+            }
+
+            /* Mobile Tables */
+            .table-responsive {
+                border-radius: 16px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .table {
+                font-size: 0.875rem;
+            }
+
+            .table thead th {
+                padding: 16px 12px;
+                font-size: 0.65rem;
+            }
+
+            .table td {
+                padding: 16px 12px;
+                font-size: 0.875rem;
+            }
+
+            /* Mobile Recent Workouts */
+            .recent-workout-item {
+                padding: var(--space-md);
+                border-radius: 12px;
+            }
+
+            /* Mobile Footer */
+            .footer {
+                padding: var(--space-xl) 0;
+                font-size: 0.75rem;
+            }
+
+            /* Mobile Alerts */
+            .alert {
+                padding: 16px 18px;
+                border-radius: 14px;
+                margin-bottom: var(--space-md);
+            }
+
+            /* Mobile Icons */
+            i[class*="bi-"] {
+                font-size: 1.2em;
+            }
+
+            /* Better spacing for mobile */
+            .mb-5 { margin-bottom: var(--space-xl) !important; }
+            .mt-5 { margin-top: var(--space-xl) !important; }
+            .mb-4 { margin-bottom: var(--space-lg) !important; }
+            .mt-4 { margin-top: var(--space-lg) !important; }
+        }
+
+        /* Tablet Styles */
+        @media (min-width: 577px) and (max-width: 768px) {
+            :root {
+                --fs-5xl: 2.75rem;
+                --fs-4xl: 2.25rem;
+                --fs-3xl: 1.875rem;
+            }
+
+            .card {
+                padding: var(--space-xl);
+            }
+
+            .btn {
+                padding: 15px 30px;
+            }
+
+            .stat-value {
+                font-size: var(--fs-5xl);
+            }
+
+            .nav-link {
+                padding: 10px 14px !important;
+            }
+        }
+
+        /* Mobile Landscape Optimization */
+        @media (max-width: 896px) and (orientation: landscape) {
+            .navbar {
+                padding: var(--space-sm) 0;
+            }
+
+            .card {
+                padding: var(--space-lg);
+            }
+
+            h1 { font-size: var(--fs-3xl); }
+            h2 { font-size: var(--fs-2xl); }
+        }
+
+        /* --- PREMIUM LOADING STATES --- */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        .loading-shimmer {
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.05) 0%,
+                rgba(212, 175, 55, 0.1) 50%,
+                rgba(255, 255, 255, 0.05) 100%
+            );
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        /* --- PREMIUM SCROLLBAR --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+            border: 2px solid var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 175, 55, 0.5);
+        }
+
+        /* Mobile scrollbar - thinner */
+        @media (max-width: 768px) {
+            ::-webkit-scrollbar {
+                width: 4px;
+                height: 4px;
+            }
+        }
+
+        /* --- SELECTION STYLING --- */
+        ::selection {
+            background: var(--gold-subtle);
+            color: var(--text-primary);
+        }
+
+        ::-moz-selection {
+            background: var(--gold-subtle);
+            color: var(--text-primary);
+        }
+
+        /* --- FOCUS VISIBLE FOR ACCESSIBILITY --- */
+        *:focus-visible {
+            outline: 2px solid var(--gold-primary);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* --- MOBILE-SPECIFIC ENHANCEMENTS --- */
+        
+        /* Touch-friendly interactions */
+        @media (hover: none) and (pointer: coarse) {
+            /* Mobile touch devices */
+            .btn:active {
+                transform: scale(0.98);
+                transition: transform 0.1s;
+            }
+
+            .card:active {
+                transform: scale(0.99);
+            }
+
+            .recent-workout-item:active {
+                transform: scale(0.98);
+            }
+
+            /* Remove hover effects on touch devices */
+            .stat-card:hover {
+                transform: none;
+            }
+
+            .card:hover {
+                transform: none;
+            }
+        }
+
+        /* Prevent text selection on buttons for better mobile UX */
+        .btn {
+            -webkit-tap-highlight-color: rgba(212, 175, 55, 0.2);
+            -webkit-touch-callout: none;
+            user-select: none;
+        }
+
+        /* Better mobile table scrolling */
+        @media (max-width: 768px) {
+            .table-responsive {
+                margin: 0 -16px;
+                padding: 0 16px;
+            }
+
+            .table {
+                min-width: 600px; /* Force horizontal scroll on small screens */
+            }
+        }
+
+        /* Mobile-specific spacing utilities */
+        @media (max-width: 576px) {
+            .gap-3 { gap: var(--space-sm) !important; }
+            .gap-4 { gap: var(--space-md) !important; }
+            .gap-5 { gap: var(--space-lg) !important; }
+        }
+
+        /* Safe area insets for notched devices */
+        @supports (padding: max(0px)) {
+            .container {
+                padding-left: max(16px, env(safe-area-inset-left));
+                padding-right: max(16px, env(safe-area-inset-right));
+            }
+
+            .navbar {
+                padding-top: max(var(--space-xl), env(safe-area-inset-top));
+            }
+
+            .footer {
+                padding-bottom: max(var(--space-2xl), env(safe-area-inset-bottom));
+            }
+        }
+
+        /* --- PREMIUM ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- PRINT STYLES --- */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            .navbar, .footer {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body data-ai-admin="{{ 'true' if current_user.is_authenticated and current_user.is_admin() else 'false' }}">
+    <div class="global-loader" id="globalLoader" aria-live="polite" aria-busy="true">
+        <div class="global-loader-content">
+            <div class="global-loader-ring"></div>
+            <div class="global-loader-text">Loading</div>
+        </div>
+    </div>
+    <!-- Mobile Top Header -->
+    <div class="mobile-header d-sm-none">
+        <div class="container mobile-header-inner">
+            <div class="mobile-brand">
+                <div class="brand-mark">WT</div>
+                <div class="brand-text">
+                    <span class="brand-title">Workout</span>
+                    <span class="brand-subtitle">Tracker</span>
+                </div>
+            </div>
+            <div class="mobile-header-actions">
+            {% if current_user.is_authenticated %}
+                {% if current_user.is_admin() %}
+                    <button type="button" class="btn btn-sm mobile-header-btn" id="openAiAssistantMobile" aria-keyshortcuts="K">
+                        <i class="bi bi-stars"></i>
+                        <span>AI</span>
+                    </button>
+                {% endif %}
+                <a href="{{ url_for('user_settings') }}" class="btn btn-sm mobile-header-btn">
+                    <i class="bi bi-gear"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="{{ url_for('logout') }}" class="btn btn-sm mobile-header-btn">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-sm mobile-header-btn">
+                    <i class="bi bi-person"></i>
+                    <span>Login</span>
+                </a>
+                <a href="{{ url_for('register') }}" class="btn btn-sm mobile-header-btn">
+                    <i class="bi bi-person-plus"></i>
+                    <span>Register</span>
+                </a>
+            {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="navbar navbar-expand d-none d-sm-block">
+        <div class="container">
+            <div class="navbar-nav mx-auto gap-2 gap-md-4">
+                <a class="nav-link" href="/">
+                    <i class="bi bi-house-door"></i>
+                    <span class="d-none d-sm-inline ms-2">Home</span>
+                </a>
+                <a class="nav-link" href="/log">
+                    <i class="bi bi-plus-circle"></i>
+                    <span class="d-none d-sm-inline ms-2">Log</span>
+                </a>
+                <a class="nav-link" href="/retrieve/categories">
+                    <i class="bi bi-list-ul"></i>
+                    <span class="d-none d-sm-inline ms-2">Retrieve</span>
+                </a>
+                <a class="nav-link" href="/stats">
+                    <i class="bi bi-graph-up-arrow"></i>
+                    <span class="d-none d-sm-inline ms-2">Stats</span>
+                </a>
+            </div>
+            <div class="navbar-nav ms-auto gap-2">
+                {% if current_user.is_authenticated %}
+                    {% if current_user.is_admin() %}
+                        <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+                            <i class="bi bi-shield-lock"></i>
+                            <span class="d-none d-sm-inline ms-2">Admin</span>
+                        </a>
+                    {% endif %}
+                    {% if current_user.is_admin() %}
+                        <button type="button" class="btn btn-link nav-link p-0" id="openAiAssistantNav" aria-keyshortcuts="K">
+                            <i class="bi bi-stars"></i>
+                            <span class="d-none d-sm-inline ms-2">AI</span>
+                        </button>
+                    {% endif %}
+                    <a class="nav-link" href="{{ url_for('user_settings') }}">
+                        <i class="bi bi-gear"></i>
+                        <span class="d-none d-sm-inline ms-2">Settings</span>
+                    </a>
+                    <a class="nav-link" href="{{ url_for('logout') }}">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span class="d-none d-sm-inline ms-2">Logout</span>
+                    </a>
+                {% else %}
+                    <a class="nav-link" href="{{ url_for('login') }}">
+                        <i class="bi bi-person"></i>
+                        <span class="d-none d-sm-inline ms-2">Login</span>
+                    </a>
+                    <a class="nav-link" href="{{ url_for('register') }}">
+                        <i class="bi bi-person-plus"></i>
+                        <span class="d-none d-sm-inline ms-2">Register</span>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav d-sm-none">
+        <div class="container">
+            <div class="d-flex justify-content-around align-items-center">
+                <a class="mobile-nav-item" href="/">
+                    <i class="bi bi-house-door"></i>
+                    <span>Home</span>
+                </a>
+                <a class="mobile-nav-item" href="/log">
+                    <i class="bi bi-plus-circle"></i>
+                    <span>Log</span>
+                </a>
+                <a class="mobile-nav-item" href="/retrieve/categories">
+                    <i class="bi bi-list-ul"></i>
+                    <span>Retrieve</span>
+                </a>
+                <a class="mobile-nav-item" href="/stats">
+                    <i class="bi bi-graph-up-arrow"></i>
+                    <span>Stats</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mb-5 app-content">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="mt-3 flash-stack">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category if category != 'error' else 'danger' }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div id="client-alerts" class="flash-stack" aria-live="assertive"></div>
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer" style="margin-bottom: env(safe-area-inset-bottom);">
+        <div class="container">
+            <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+                <span>2025 Workout Tracker</span>
+                <button type="button" class="btn btn-sm btn-gold-outline d-none d-sm-inline-flex" data-bs-toggle="modal" data-bs-target="#shortcutsModal">
+                    <i class="bi bi-command me-2"></i>Keyboard Shortcuts
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Confirmation Modal -->
+    <div class="modal fade" id="confirmActionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: var(--card-bg-solid); border: 1px solid var(--border-subtle);">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="confirmActionTitle">Confirm Action</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-0" id="confirmActionMessage">Are you sure you want to continue?</p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-gold-outline btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-gold-solid btn-sm" id="confirmActionButton">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div class="modal fade" id="shortcutsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: var(--card-bg-solid); border: 1px solid var(--border-subtle);">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Keyboard Shortcuts</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex align-items-center justify-content-between py-2 border-bottom" style="border-color: var(--border-subtle) !important;">
+                        <span class="shortcut-key">H</span>
+                        <span class="text-muted">Go to home</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between py-2 border-bottom" style="border-color: var(--border-subtle) !important;">
+                        <span class="shortcut-key">L</span>
+                        <span class="text-muted">Log workout</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between py-2 border-bottom" style="border-color: var(--border-subtle) !important;">
+                        <span class="shortcut-key">R</span>
+                        <span class="text-muted">Retrieve plan</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between py-2 border-bottom" style="border-color: var(--border-subtle) !important;">
+                        <span class="shortcut-key">1-9</span>
+                        <span class="text-muted">Pick retrieve option</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between py-2 border-bottom" style="border-color: var(--border-subtle) !important;">
+                        <span class="shortcut-key">S</span>
+                        <span class="text-muted">Settings</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between py-2 border-bottom" style="border-color: var(--border-subtle) !important;">
+                        <span class="shortcut-key">G</span>
+                        <span class="text-muted">View stats</span>
+                    </div>
+                    {% if current_user.is_authenticated and current_user.is_admin() %}
+                        <div class="d-flex align-items-center justify-content-between py-2 border-bottom" style="border-color: var(--border-subtle) !important;">
+                            <span class="shortcut-key">K</span>
+                            <span class="text-muted">Open AI assistant</span>
+                        </div>
+                    {% endif %}
+                    <div class="d-flex align-items-center justify-content-between py-2 border-bottom" style="border-color: var(--border-subtle) !important;">
+                        <span class="shortcut-key">A</span>
+                        <span class="text-muted">Admin panel</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between py-2">
+                        <span class="shortcut-key">/</span>
+                        <span class="text-muted">Focus search (history or recent)</span>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-gold-outline btn-sm" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if current_user.is_authenticated and current_user.is_admin() %}
+        <div class="modal fade" id="aiAssistantModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content" style="background: var(--card-bg-solid); border: 1px solid var(--border-subtle);">
+                    <div class="modal-header border-0">
+                        <h5 class="modal-title"><i class="bi bi-stars text-gold me-2"></i>AI Assistant</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="text-muted mb-3" style="font-size: var(--fs-xs);">
+                            Examples:
+                            <span class="mono">When did I last hit 100kg squat?</span>
+                            <span class="mx-2">•</span>
+                            <span class="mono">Best pull day in the last 30 days</span>
+                            <span class="mx-2">•</span>
+                            <span class="mono">Why is the graph low on this day?</span>
+                        </div>
+                        <div id="aiAssistantMessages" class="p-3 rounded-3" style="background: rgba(0,0,0,0.18); border: 1px solid var(--border-subtle); max-height: 46vh; overflow-y: auto;"></div>
+                        <div id="aiAssistantError" class="text-danger mt-2" style="display:none; font-size: var(--fs-sm);"></div>
+                        <div class="input-group mt-3">
+                            <input id="aiAssistantInput" type="text" class="form-control" placeholder="Ask about your history..." autocomplete="off">
+                            <button id="aiAssistantSend" type="button" class="btn btn-gold-solid">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <datalist id="email-domain-options"></datalist>
+    <script>
+        (function() {
+            const domains = [
+                'gmail.com',
+                'icloud.com',
+                'outlook.com',
+                'hotmail.com',
+                'yahoo.com'
+            ];
+            const datalist = document.getElementById('email-domain-options');
+            if (!datalist) return;
+
+            const buildOptions = (localPart) => {
+                if (!localPart) {
+                    datalist.innerHTML = '';
+                    return;
+                }
+                datalist.innerHTML = domains
+                    .map(domain => `<option value="${localPart}@${domain}"></option>`)
+                    .join('');
+            };
+
+            const applyDefaultDomain = (input) => {
+                const value = (input.value || '').trim();
+                if (!value) return;
+                if (value.endsWith('@')) {
+                    input.value = `${value}gmail.com`;
+                    return;
+                }
+                if (value.includes('@')) {
+                    const parts = value.split('@');
+                    if (parts[0] && !parts[1]) {
+                        input.value = `${parts[0]}@gmail.com`;
+                    }
+                }
+            };
+
+            document.querySelectorAll('[data-email-assist="true"]').forEach((input) => {
+                input.setAttribute('list', 'email-domain-options');
+                buildOptions((input.value || '').split('@')[0].trim());
+                input.addEventListener('input', () => {
+                    const localPart = (input.value || '').split('@')[0].trim();
+                    buildOptions(localPart);
+                });
+                input.addEventListener('blur', () => applyDefaultDomain(input));
+            });
+        })();
+    </script>
+    {% if current_user.is_authenticated and current_user.is_admin() %}
+        <script>
+            (function() {
+                const modalEl = document.getElementById('aiAssistantModal');
+                if (!modalEl) return;
+                const messagesEl = document.getElementById('aiAssistantMessages');
+                const inputEl = document.getElementById('aiAssistantInput');
+                const sendBtn = document.getElementById('aiAssistantSend');
+                const errorEl = document.getElementById('aiAssistantError');
+                const navBtn = document.getElementById('openAiAssistantNav');
+                const mobileBtn = document.getElementById('openAiAssistantMobile');
+                const csrfTokenMeta = document.querySelector('meta[name="csrf-token"]');
+                const csrfToken = csrfTokenMeta ? csrfTokenMeta.getAttribute('content') : null;
+
+                let modalInstance = null;
+                let isSending = false;
+
+                const ensureModal = () => {
+                    if (!modalInstance) {
+                        modalInstance = new bootstrap.Modal(modalEl);
+                    }
+                    return modalInstance;
+                };
+
+                const getContext = () => {
+                    try {
+                        if (typeof window.getAiAssistantContext === 'function') {
+                            const ctx = window.getAiAssistantContext();
+                            if (ctx && typeof ctx === 'object') return ctx;
+                        }
+                    } catch (e) {
+                    }
+                    return { page: window.location.pathname || '' };
+                };
+
+                const setError = (msg) => {
+                    if (!errorEl) return;
+                    if (msg) {
+                        errorEl.textContent = msg;
+                        errorEl.style.display = 'block';
+                    } else {
+                        errorEl.textContent = '';
+                        errorEl.style.display = 'none';
+                    }
+                };
+
+                const scrollToBottom = () => {
+                    if (!messagesEl) return;
+                    messagesEl.scrollTop = messagesEl.scrollHeight;
+                };
+
+                const addMessage = (role, text, opts) => {
+                    if (!messagesEl) return;
+                    const wrap = document.createElement('div');
+                    wrap.className = 'mb-3';
+
+                    const bubble = document.createElement('div');
+                    const isUser = role === 'user';
+                    bubble.style.maxWidth = '92%';
+                    bubble.style.padding = '0.7rem 0.9rem';
+                    bubble.style.borderRadius = '14px';
+                    bubble.style.border = '1px solid var(--border-subtle)';
+                    bubble.style.background = isUser ? 'rgba(212, 175, 55, 0.12)' : 'rgba(255,255,255,0.04)';
+                    bubble.style.marginLeft = isUser ? 'auto' : '0';
+                    bubble.style.marginRight = isUser ? '0' : 'auto';
+
+                    const content = document.createElement('div');
+                    content.style.whiteSpace = 'pre-wrap';
+                    content.textContent = String(text || '');
+                    bubble.appendChild(content);
+
+                    if (opts && opts.linkUrl) {
+                        const linkWrap = document.createElement('div');
+                        linkWrap.className = 'mt-2';
+                        const a = document.createElement('a');
+                        a.href = String(opts.linkUrl);
+                        a.className = 'text-muted text-decoration-none small hover-gold tracking-wide';
+                        a.textContent = opts.linkLabel || 'Open workout';
+                        linkWrap.appendChild(a);
+                        bubble.appendChild(linkWrap);
+                    }
+
+                    wrap.appendChild(bubble);
+                    messagesEl.appendChild(wrap);
+                    scrollToBottom();
+                };
+
+                const setSending = (sending) => {
+                    isSending = sending;
+                    if (sendBtn) sendBtn.disabled = sending;
+                    if (inputEl) inputEl.disabled = sending;
+                    if (sendBtn) {
+                        if (sending) {
+                            sendBtn.dataset.originalLabel = sendBtn.dataset.originalLabel || sendBtn.textContent;
+                            sendBtn.textContent = '...';
+                        } else if (sendBtn.dataset.originalLabel) {
+                            sendBtn.textContent = sendBtn.dataset.originalLabel;
+                        }
+                    }
+                };
+
+                const renderResults = (items) => {
+                    if (!Array.isArray(items) || items.length === 0) return;
+                    const lines = items.slice(0, 6).map((it) => {
+                        if (!it || typeof it !== 'object') return null;
+                        const ex = it.exercise ? String(it.exercise) : '';
+                        const w = (it.top_weight !== undefined && it.top_weight !== null) ? String(it.top_weight) : '';
+                        const r = (it.top_reps !== undefined && it.top_reps !== null) ? String(it.top_reps) : '';
+                        const e1 = (it.estimated_1rm !== undefined && it.estimated_1rm !== null) ? Number(it.estimated_1rm).toFixed(1) : '';
+                        const dt = it.date ? String(it.date) : '';
+                        const right = [w && r ? `${w} x ${r}` : '', e1 ? `e1RM ${e1}` : ''].filter(Boolean).join(' • ');
+                        return [ex || dt, right].filter(Boolean).join(' — ');
+                    }).filter(Boolean);
+                    if (lines.length) {
+                        addMessage('assistant', lines.join('\n'));
+                    }
+                };
+
+                const send = async () => {
+                    if (isSending) return;
+                    const q = (inputEl ? inputEl.value : '').trim();
+                    if (!q) {
+                        setError('Type a question first.');
+                        return;
+                    }
+                    setError('');
+                    addMessage('user', q);
+                    if (inputEl) inputEl.value = '';
+                    setSending(true);
+                    try {
+                        const ctx = getContext();
+                        const headers = { 'Content-Type': 'application/json' };
+                        if (csrfToken) headers['X-CSRFToken'] = csrfToken;
+                        const res = await fetch('/api/history-qa', {
+                            method: 'POST',
+                            headers,
+                            credentials: 'same-origin',
+                            body: JSON.stringify({
+                                question: q,
+                                exercise: ctx.exercise || '',
+                                metric: ctx.metric || 'e1rm',
+                                date: ctx.date || ctx.selected_date || '',
+                                page: ctx.page || '',
+                            }),
+                        });
+
+                        const contentType = (res.headers.get('content-type') || '').toLowerCase();
+                        if (!contentType.includes('application/json')) {
+                            const text = await res.text();
+                            if (String(text || '').toLowerCase().includes('<html')) {
+                                throw new Error('Session expired. Refresh the page and try again.');
+                            }
+                            throw new Error('Unexpected response from server.');
+                        }
+
+                        const data = await res.json();
+                        if (!res.ok || !data || !data.ok) {
+                            throw new Error((data && data.error) ? data.error : 'Unable to answer');
+                        }
+                        addMessage('assistant', String(data.answer || ''), data.workout_url ? { linkUrl: data.workout_url, linkLabel: 'Open workout' } : null);
+                        renderResults(data.results || []);
+                    } catch (e) {
+                        setError(e && e.message ? e.message : 'Unable to answer right now.');
+                    } finally {
+                        setSending(false);
+                    }
+                };
+
+                const open = () => {
+                    ensureModal().show();
+                };
+
+                window.openAiAssistantModal = open;
+
+                if (navBtn) navBtn.addEventListener('click', open);
+                if (mobileBtn) mobileBtn.addEventListener('click', open);
+                if (sendBtn) sendBtn.addEventListener('click', send);
+                if (inputEl) {
+                    inputEl.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            send();
+                        }
+                    });
+                }
+                modalEl.addEventListener('shown.bs.modal', () => {
+                    if (inputEl) {
+                        inputEl.focus();
+                        inputEl.select();
+                    }
+                    scrollToBottom();
+                });
+            })();
+        </script>
+    {% endif %}
+    <script>
+        (function() {
+            const dismissDelay = 4500;
+
+            const scheduleDismiss = (alert) => {
+                if (!alert) return;
+                window.setTimeout(() => {
+                    alert.classList.remove('show');
+                    window.setTimeout(() => {
+                        alert.remove();
+                    }, 300);
+                }, dismissDelay);
+            };
+
+            document.querySelectorAll('.flash-stack .alert').forEach(scheduleDismiss);
+
+            const clientAlerts = document.getElementById('client-alerts');
+            if (clientAlerts && 'MutationObserver' in window) {
+                const observer = new MutationObserver((mutations) => {
+                    mutations.forEach((mutation) => {
+                        mutation.addedNodes.forEach((node) => {
+                            if (node.classList && node.classList.contains('alert')) {
+                                scheduleDismiss(node);
+                            }
+                        });
+                    });
+                });
+                observer.observe(clientAlerts, { childList: true });
+            }
+        })();
+    </script>
+    <script>
+        (function() {
+            if (!('serviceWorker' in navigator)) return;
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch((err) => {
+                    console.warn('Service worker registration failed', err);
+                });
+            });
+        })();
+    </script>
+    <script>
+        (function() {
+            const alertContainer = document.getElementById('client-alerts');
+            if (!alertContainer) return;
+            let alertShown = false;
+            const alertKey = 'clientAlertShown';
+
+            const hasShownAlert = () => {
+                try {
+                    return sessionStorage.getItem(alertKey) === 'true';
+                } catch (err) {
+                    return false;
+                }
+            };
+
+            const markAlertShown = () => {
+                try {
+                    sessionStorage.setItem(alertKey, 'true');
+                } catch (err) {
+                    // Ignore storage errors
+                }
+            };
+
+            const shouldIgnoreError = (message) => {
+                if (!message) return true;
+                const normalized = String(message).toLowerCase();
+                if (normalized.includes('script error')) return true;
+                if (normalized.includes('resizeobserver')) return true;
+                return false;
+            };
+
+            const showClientAlert = (message) => {
+                if (alertShown || hasShownAlert()) return;
+                alertShown = true;
+                markAlertShown();
+                const alert = document.createElement('div');
+                alert.className = 'alert alert-danger alert-dismissible fade show';
+                alert.role = 'alert';
+                alert.innerHTML = `${message}<button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>`;
+                alertContainer.appendChild(alert);
+            };
+
+            window.addEventListener('error', (event) => {
+                const message = event?.error?.message || event?.message || '';
+                console.error('Unhandled error:', event.error || event.message);
+                if (shouldIgnoreError(message)) return;
+                showClientAlert('Something went wrong. Please refresh the page and try again.');
+            });
+
+            window.addEventListener('unhandledrejection', (event) => {
+                const message = event?.reason?.message || event?.reason || '';
+                console.error('Unhandled promise rejection:', event.reason);
+                if (shouldIgnoreError(message)) return;
+                showClientAlert('Something went wrong. Please refresh the page and try again.');
+            });
+        })();
+    </script>
+    <script>
+        (function() {
+            const isTypingContext = (target) => {
+                if (!target) return false;
+                if (target.isContentEditable) return true;
+                const tag = target.tagName;
+                return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+            };
+
+            const focusSearch = () => {
+                const searchInput = document.getElementById('historySearch')
+                    || document.getElementById('recentSearch')
+                    || document.getElementById('exerciseSearch');
+                if (searchInput) {
+                    searchInput.focus();
+                    searchInput.select();
+                    return true;
+                }
+                return false;
+            };
+
+            const shortcutsModalEl = document.getElementById('shortcutsModal');
+            let shortcutsModalInstance = null;
+
+            const openShortcutsModal = () => {
+                if (!shortcutsModalEl) return;
+                if (!shortcutsModalInstance) {
+                    shortcutsModalInstance = new bootstrap.Modal(shortcutsModalEl);
+                }
+                shortcutsModalInstance.show();
+            };
+
+            const isShortcutsModalOpen = () => {
+                return Boolean(shortcutsModalEl && shortcutsModalEl.classList.contains('show'));
+            };
+
+            const closeShortcutsModal = () => {
+                if (!shortcutsModalEl) return;
+                if (!shortcutsModalInstance) {
+                    shortcutsModalInstance = new bootstrap.Modal(shortcutsModalEl);
+                }
+                shortcutsModalInstance.hide();
+            };
+
+            const toggleShortcutsModal = () => {
+                if (isShortcutsModalOpen()) {
+                    closeShortcutsModal();
+                    return;
+                }
+                openShortcutsModal();
+            };
+
+            const isAdminShortcutEnabled = document.body.dataset.aiAdmin === 'true';
+
+            document.addEventListener('keydown', (event) => {
+                if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+                if (isTypingContext(event.target)) return;
+
+                const key = event.key.toLowerCase();
+                if (/^[1-9]$/.test(key)) {
+                    const target = document.querySelector(`[data-shortcut="${key}"]`);
+                    if (target) {
+                        event.preventDefault();
+                        target.click();
+                    }
+                    return;
+                }
+                if (key === 'h') {
+                    event.preventDefault();
+                    window.location.href = '/';
+                } else if (key === 'l') {
+                    event.preventDefault();
+                    window.location.href = '/log';
+                } else if (key === 'r') {
+                    event.preventDefault();
+                    window.location.href = '/retrieve/categories';
+                } else if (key === 's') {
+                    event.preventDefault();
+                    window.location.href = '/settings';
+                } else if (key === 'g') {
+                    event.preventDefault();
+                    window.location.href = '/stats';
+                } else if (key === 'a') {
+                    event.preventDefault();
+                    window.location.href = '/admin';
+                } else if (key === 'k') {
+                    if (isAdminShortcutEnabled) {
+                        event.preventDefault();
+                        if (typeof window.openAiAssistantModal === 'function') {
+                            window.openAiAssistantModal();
+                        }
+                    }
+                } else if (key === '/' && !event.shiftKey) {
+                    event.preventDefault();
+                    focusSearch();
+                } else if (key === '?' || (event.shiftKey && event.key === '/')) {
+                    event.preventDefault();
+                    toggleShortcutsModal();
+                }
+            });
+        })();
+    </script>
+    <script>
+        (function() {
+            let loadingTimeout = null;
+            const LOADING_TIMEOUT = 10000; // 10 seconds max loading time
+            
+            const hideGlobalLoader = () => {
+                document.body.classList.remove('is-loading');
+                if (loadingTimeout) {
+                    clearTimeout(loadingTimeout);
+                    loadingTimeout = null;
+                }
+            };
+
+            const showGlobalLoader = () => {
+                document.body.classList.add('is-loading');
+                
+                // Auto-hide loading state after timeout to prevent stuck loading
+                if (loadingTimeout) {
+                    clearTimeout(loadingTimeout);
+                }
+                loadingTimeout = setTimeout(() => {
+                    console.warn('Loading state timeout - auto-hiding loader');
+                    hideGlobalLoader();
+                }, LOADING_TIMEOUT);
+            };
+
+            // Hide loading on any navigation event
+            const hideLoadingOnNavigation = () => {
+                hideGlobalLoader();
+            };
+
+            // Listen for various navigation events
+            window.addEventListener('beforeunload', hideLoadingOnNavigation);
+            window.addEventListener('pagehide', hideLoadingOnNavigation);
+            window.addEventListener('pageshow', hideLoadingOnNavigation);
+            window.addEventListener('popstate', hideLoadingOnNavigation);
+            
+            // Hide loading on any error
+            window.addEventListener('error', hideLoadingOnNavigation);
+            window.addEventListener('unhandledrejection', hideLoadingOnNavigation);
+
+            // Make showGlobalLoader available globally
+            window.showGlobalLoader = showGlobalLoader;
+            window.hideGlobalLoader = hideGlobalLoader;
+
+            const applyLoadingState = (form) => {
+                if (form.dataset.noLoading === 'true') return;
+                const submitButtons = form.querySelectorAll('button[type="submit"], input[type="submit"]');
+                let targetButton = null;
+                if (form.dataset.submitButtonId) {
+                    targetButton = document.getElementById(form.dataset.submitButtonId);
+                }
+                if (!targetButton) {
+                    targetButton = form.querySelector('button[type="submit"]');
+                }
+                submitButtons.forEach((btn) => {
+                    btn.disabled = true;
+                });
+                if (targetButton && targetButton.tagName === 'BUTTON') {
+                    if (!targetButton.dataset.originalLabel) {
+                        targetButton.dataset.originalLabel = targetButton.innerHTML;
+                    }
+                    const label = targetButton.dataset.loadingText || 'Processing...';
+                    targetButton.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>${label}`;
+                }
+                showGlobalLoader();
+            };
+
+            const controlsSelector = 'input, select, textarea';
+            const forms = Array.from(document.querySelectorAll('form'));
+            const csrfTokenMeta = document.querySelector('meta[name="csrf-token"]');
+            const csrfToken = csrfTokenMeta ? csrfTokenMeta.getAttribute('content') : null;
+            const ensureCsrfToken = (form) => {
+                if (!csrfToken) return;
+                const method = (form.getAttribute('method') || '').toLowerCase();
+                if (method !== 'post') return;
+                if (form.querySelector('input[name="csrf_token"]')) return;
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'csrf_token';
+                input.value = csrfToken;
+                form.appendChild(input);
+            };
+            forms.forEach(ensureCsrfToken);
+            let pendingConfirmForm = null;
+
+            document.addEventListener('click', (event) => {
+                const btn = event.target.closest('button[type="submit"], input[type="submit"]');
+                if (!btn || !btn.form) return;
+                if (!btn.id) {
+                    btn.id = `submit-${Math.random().toString(36).slice(2, 9)}`;
+                }
+                btn.form.dataset.submitButtonId = btn.id;
+            });
+
+            const confirmModalEl = document.getElementById('confirmActionModal');
+            const confirmTitle = document.getElementById('confirmActionTitle');
+            const confirmMessage = document.getElementById('confirmActionMessage');
+            const confirmButton = document.getElementById('confirmActionButton');
+            let confirmModalInstance = null;
+
+            const openConfirmModal = (form) => {
+                if (!confirmModalEl || !confirmButton) return;
+                pendingConfirmForm = form;
+                confirmTitle.textContent = form.dataset.confirmTitle || 'Confirm Action';
+                confirmMessage.textContent = form.dataset.confirmMessage || 'Are you sure you want to continue?';
+                confirmButton.textContent = form.dataset.confirmCta || 'Confirm';
+
+                confirmButton.classList.remove('btn-danger', 'btn-gold-solid');
+                if (form.dataset.confirmDestructive === 'true') {
+                    confirmButton.classList.add('btn-danger');
+                } else {
+                    confirmButton.classList.add('btn-gold-solid');
+                }
+
+                if (!confirmModalInstance) {
+                    confirmModalInstance = new bootstrap.Modal(confirmModalEl);
+                }
+                confirmModalInstance.show();
+            };
+
+            if (confirmButton) {
+                confirmButton.addEventListener('click', () => {
+                    if (!pendingConfirmForm) return;
+                    applyLoadingState(pendingConfirmForm);
+                    pendingConfirmForm.submit();
+                    pendingConfirmForm = null;
+                    if (confirmModalInstance) {
+                        confirmModalInstance.hide();
+                    }
+                });
+            }
+
+            forms.forEach((form) => {
+                form.setAttribute('novalidate', 'novalidate');
+                const fields = Array.from(form.querySelectorAll(controlsSelector));
+                fields.forEach((field) => {
+                    field.addEventListener('input', () => {
+                        if (field.checkValidity()) {
+                            clearFieldError(field);
+                        }
+                    });
+                });
+
+                form.addEventListener('submit', (event) => {
+                    fields.forEach(clearFieldError);
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        fields.forEach((field) => {
+                            if (!field.checkValidity()) {
+                                showFieldError(field, getMessage(field));
+                            }
+                        });
+                        const firstInvalid = form.querySelector('.is-invalid');
+                        if (firstInvalid) firstInvalid.focus();
+                        return;
+                    }
+
+                    if (form.dataset.confirm === 'true') {
+                        event.preventDefault();
+                        openConfirmModal(form);
+                        return;
+                    }
+
+                    applyLoadingState(form);
+                });
+            });
+
+            const shouldSkipLinkLoading = (link, event) => {
+                if (!link || !link.getAttribute) return true;
+                if (event.defaultPrevented) return true;
+                if (event.button !== 0) return true;
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return true;
+                if (link.target && link.target !== '_self') return true;
+                if (link.hasAttribute('download')) return true;
+                if (link.dataset.noLoading === 'true') return true;
+                const href = link.getAttribute('href');
+                if (!href) return true;
+                const trimmed = href.trim();
+                if (!trimmed || trimmed.startsWith('#')) return true;
+                if (trimmed.startsWith('javascript:') || trimmed.startsWith('mailto:') || trimmed.startsWith('tel:')) {
+                    return true;
+                }
+                return false;
+            };
+
+            document.addEventListener('click', (event) => {
+                const link = event.target.closest('a[href]');
+                if (!link) return;
+                if (shouldSkipLinkLoading(link, event)) return;
+                showGlobalLoader();
+            });
+
+            window.addEventListener('pageshow', hideGlobalLoader);
+        })();
+    </script>
+    <script>
+        (function() {
+            const isTypingContext = (target) => {
+                if (!target) return false;
+                if (target.isContentEditable) return true;
+                const tag = target.tagName;
+                return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+            };
+
+            const focusSearch = () => {
+                const searchInput = document.getElementById('historySearch') || document.getElementById('recentSearch');
+                if (searchInput) {
+                    searchInput.focus();
+                    searchInput.select();
+                    return true;
+                }
+                return false;
+            };
+
+            const shortcutsModalEl = document.getElementById('shortcutsModal');
+            let shortcutsModalInstance = null;
+
+            const openShortcutsModal = () => {
+                if (!shortcutsModalEl) return;
+                if (!shortcutsModalInstance) {
+                    shortcutsModalInstance = new bootstrap.Modal(shortcutsModalEl);
+                }
+                shortcutsModalInstance.show();
+            };
+
+            document.addEventListener('keydown', (event) => {
+                if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+                if (isTypingContext(event.target)) return;
+
+                const key = event.key.toLowerCase();
+                if (/^[1-9]$/.test(key)) {
+                    const target = document.querySelector(`[data-shortcut="${key}"]`);
+                    if (target) {
+                        event.preventDefault();
+                        target.click();
+                    }
+                    return;
+                }
+                if (key === 'h') {
+                    event.preventDefault();
+                    window.location.href = '/';
+                } else if (key === 'l') {
+                    event.preventDefault();
+                    window.location.href = '/log';
+                } else if (key === 'r') {
+                    event.preventDefault();
+                    window.location.href = '/retrieve/categories';
+                } else if (key === 's') {
+                    event.preventDefault();
+                    window.location.href = '/settings';
+                } else if (key === 'g') {
+                    event.preventDefault();
+                    window.location.href = '/stats';
+                } else if (key === 'a') {
+                    event.preventDefault();
+                    window.location.href = '/admin';
+                } else if (key === '/') {
+                    event.preventDefault();
+                    if (!focusSearch()) {
+                        openShortcutsModal();
+                    }
+                } else if (key === '?' || (event.shiftKey && event.key === '/')) {
+                    event.preventDefault();
+                    openShortcutsModal();
+                }
+            });
+        })();
+    </script>
+    <script>
+        // Enhanced Theme System with System Preference Support
+        (function() {
+            const THEME_KEY = 'workout-tracker-theme';
+            const THEME_PREF_KEY = 'workout-tracker-theme-preference';
+            const html = document.documentElement;
+            
+            // Get system preference
+            const getSystemTheme = () => {
+                return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            };
+
+            // Apply theme to document
+            const applyTheme = (theme) => {
+                html.setAttribute('data-theme', theme);
+                try {
+                    localStorage.setItem(THEME_KEY, theme);
+                } catch (err) {
+                    // Ignore storage errors
+                }
+                
+                // Update theme-color meta tag for mobile browsers
+                const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+                if (themeColorMeta) {
+                    themeColorMeta.setAttribute('content', theme === 'light' ? '#F5F3F0' : '#000000');
+                }
+                
+                window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+            };
+
+            // Initialize theme on page load
+            const initTheme = () => {
+                try {
+                    const savedPreference = localStorage.getItem(THEME_PREF_KEY);
+                    const savedTheme = localStorage.getItem(THEME_KEY);
+
+                    if (savedPreference === 'system') {
+                        applyTheme(getSystemTheme());
+                    } else if (savedTheme) {
+                        applyTheme(savedTheme);
+                        if (!savedPreference) {
+                            localStorage.setItem(THEME_PREF_KEY, savedTheme);
+                        }
+                    } else {
+                        localStorage.setItem(THEME_PREF_KEY, 'system');
+                        applyTheme(getSystemTheme());
+                    }
+                } catch (err) {
+                    applyTheme('dark');
+                }
+            };
+
+            // Toggle between light and dark
+            window.toggleTheme = function() {
+                const current = html.getAttribute('data-theme') || 'dark';
+                const next = current === 'dark' ? 'light' : 'dark';
+                applyTheme(next);
+                try {
+                    localStorage.setItem(THEME_PREF_KEY, next);
+                } catch (err) {}
+            };
+
+            // Set specific theme preference (light, dark, or system)
+            window.setThemePreference = function(preference) {
+                try {
+                    localStorage.setItem(THEME_PREF_KEY, preference);
+                    if (preference === 'system') {
+                        applyTheme(getSystemTheme());
+                    } else {
+                        applyTheme(preference);
+                    }
+                } catch (err) {}
+            };
+
+            // Get current preference
+            window.getThemePreference = function() {
+                try {
+                    return localStorage.getItem(THEME_PREF_KEY) || 'system';
+                } catch (err) {
+                    return 'system';
+                }
+            };
+
+            // Get current active theme
+            window.getCurrentTheme = function() {
+                return html.getAttribute('data-theme') || 'dark';
+            };
+
+            // Listen for system theme changes
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                try {
+                    const preference = localStorage.getItem(THEME_PREF_KEY);
+                    if (preference === 'system') {
+                        applyTheme(e.matches ? 'dark' : 'light');
+                    }
+                } catch (err) {}
+            });
+
+            initTheme();
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

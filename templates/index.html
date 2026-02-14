@@ -1,0 +1,299 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-3 g-md-4 align-items-start">
+    <!-- Main Dashboard -->
+    <div class="col-12 col-lg-8">
+        <div class="card w-100 dashboard-main-card">
+            <div class="text-center mb-4 mb-md-5 profile-header-section">
+                <div class="mb-3 mb-md-4">
+                    {% if profile_image_url %}
+                    <a href="{{ url_for('user_settings', _anchor='profile-appearance') }}" style="display: inline-block;">
+                        <img src="{{ profile_image_url }}" alt="Profile photo" class="profile-avatar">
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('user_settings', _anchor='profile-appearance') }}" style="display: inline-block;">
+                        <i class="bi bi-person-circle" style="font-size: clamp(5rem, 12vw, 6.5rem); color: var(--gold-primary); opacity: 0.6;"></i>
+                    </a>
+                    {% endif %}
+                </div>
+                <h1 class="fw-bold mb-0" style="font-size: clamp(1.875rem, 6vw, var(--fs-5xl)); background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-bright) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    {{ display_name }}
+                </h1>
+                <p class="text-muted mt-2 mt-md-3 mb-0" style="font-size: var(--fs-sm);">Elite Performance Dashboard</p>
+            </div>
+
+            <div class="d-grid gap-2 gap-md-3 mb-3 mb-md-4">
+                <a href="/log" class="btn btn-gold-solid">
+                    <i class="bi bi-plus-circle-fill me-2"></i>Log Workout
+                </a>
+                <a href="/retrieve/categories" class="btn btn-gold-solid">
+                    <i class="bi bi-list-ul me-2"></i>Retrieve Plan
+                </a>
+                <button type="button" class="btn btn-gold-outline" id="recommendWorkoutBtn">
+                    <i class="bi bi-stars me-2"></i>Suggest Workout
+                </button>
+                <a href="/stats" class="btn btn-gold-outline">
+                    <i class="bi bi-graph-up-arrow me-2"></i>View Progress
+                </a>
+            </div>
+
+            <div id="recommendWorkoutCard" class="card" style="display: none; background: var(--card-bg-solid); border: 1px solid var(--border-subtle);">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-lightbulb text-gold"></i>
+                    <h6 class="mb-0 fw-bold">Suggested workout</h6>
+                </div>
+                <div id="recommendWorkoutMeta" class="text-muted mb-2" style="display: none; font-size: var(--fs-xs);"></div>
+                <a id="recommendWorkoutLink" href="#" class="btn btn-gold-solid w-100 mb-3" style="display: none;"></a>
+                <ul id="recommendWorkoutReasons" class="text-muted mb-0" style="text-align: left; padding-left: 1.1rem;"></ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Recent Workouts Panel -->
+    <div class="col-12 col-lg-4">
+        {% if recent_workouts %}
+        <div class="card w-100 d-flex flex-column recent-workouts-card" style="max-height: none;">
+            <div class="d-flex align-items-center mb-3 mb-md-4">
+                <i class="bi bi-clock-history me-2 text-gold" style="font-size: clamp(1.25rem, 4vw, 1.5rem);"></i>
+                <h5 class="mb-0 fw-bold" style="font-size: clamp(1rem, 4vw, 1.25rem);">Recent Workouts</h5>
+            </div>
+
+            {% if recent_workouts|length > 3 %}
+            <div class="mb-3">
+                <input id="recentSearch" type="text" class="form-control" placeholder="Search by date, workout name, exercise (comma-separated)" style="font-size: var(--fs-sm);">
+            </div>
+            {% endif %}
+
+            <div id="recentEmpty" class="text-muted text-center py-4" style="display: none; font-size: var(--fs-sm);">No results.</div>
+
+            <div id="recentList" class="flex-grow-1 recent-workouts-list" style="min-height: 0; overflow-y: auto;">
+                {% for workout in recent_workouts %}
+                <a href="{{ url_for('view_workout', date_str=workout.date.strftime('%Y-%m-%d')) }}" class="recent-workout-item text-decoration-none recent-item" style="transition: all var(--transition-base);" data-search="{{ (workout.title ~ ' ' ~ (workout.date.strftime('%Y-%m-%d')) ~ ' ' ~ (workout.date.strftime('%d/%m/%y')) ~ ' ' ~ (workout.exercises or '')) | lower }}">
+                    <div class="d-flex justify-content-between align-items-center gap-2">
+                        <div class="recent-workout-body" style="flex: 1; min-width: 0;">
+                            <span class="text-white fw-semibold d-block recent-workout-title" style="font-size: clamp(0.875rem, 3vw, 1rem); overflow-wrap: break-word; word-break: break-word;">{{ workout.title }}</span>
+                            <small class="text-muted recent-workout-date" style="font-size: var(--fs-xs); white-space: nowrap;">{{ workout.date | format_date }} • {{ workout.date.strftime('%A') }}</small>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted" style="flex-shrink: 0;"></i>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+
+            
+        </div>
+        {% else %}
+        <div class="card text-center w-100 h-100 recent-workouts-card">
+            <div class="mb-3 mb-md-4">
+                <i class="bi bi-trophy" style="font-size: clamp(2.5rem, 8vw, 3rem); color: var(--gold-primary); opacity: 0.3;"></i>
+            </div>
+            <h5 class="mb-2 mb-md-3 fw-bold" style="font-size: clamp(1rem, 4vw, 1.25rem);">Begin Your Journey</h5>
+            <p class="text-muted mb-3 mb-md-4" style="font-size: var(--fs-sm); line-height: 1.6;">Start logging your workouts to track your progress and achieve your goals.</p>
+            <a href="/log" class="btn btn-gold-outline w-100">
+                <i class="bi bi-plus-circle me-2"></i>Log Your First Workout
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    (function() {
+        const input = document.getElementById('recentSearch');
+        const list = document.getElementById('recentList');
+        const empty = document.getElementById('recentEmpty');
+        if (!input || !list) return;
+
+        const items = Array.from(list.querySelectorAll('.recent-item'));
+
+        const normalizeSearchValue = (value) => String(value || '')
+            .toLowerCase()
+            .replace(/[-–—]+/g, ' ')
+            .replace(/[^a-z0-9\s]+/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+
+        const applyFilter = () => {
+            const raw = input.value || '';
+            const rawTerms = raw ? raw.split(',').map(t => t.trim()).filter(Boolean) : [];
+
+            if (rawTerms.length === 0) {
+                for (const el of items) {
+                    el.style.display = '';
+                }
+                if (empty) empty.style.display = items.length ? 'none' : 'block';
+                return;
+            }
+
+            const include = [];
+            const exclude = [];
+            for (const term of rawTerms) {
+                const normalizedTerm = term.trim();
+                if (normalizedTerm.startsWith('not ') || normalizedTerm.startsWith('no ')) {
+                    const ex = normalizeSearchValue(normalizedTerm.replace(/^(not|no)\s+/, '').trim());
+                    if (ex) exclude.push(ex);
+                } else {
+                    const normalized = normalizeSearchValue(normalizedTerm);
+                    if (normalized) include.push(normalized);
+                }
+            }
+
+            let shown = 0;
+            for (const el of items) {
+                const hay = normalizeSearchValue(el.getAttribute('data-search') || '');
+
+                const hasExcluded = exclude.some(ex => hay.includes(ex));
+                if (hasExcluded) {
+                    el.style.display = 'none';
+                    continue;
+                }
+
+                const match = include.length === 0 || include.some(t => hay.includes(t));
+                el.style.display = match ? 'block' : 'none';
+                if (match) shown++;
+            }
+
+            if (empty) empty.style.display = shown === 0 ? 'block' : 'none';
+        };
+
+        input.addEventListener('input', applyFilter);
+        applyFilter();
+    })();
+</script>
+
+<script>
+    (function() {
+        const btn = document.getElementById('recommendWorkoutBtn');
+        const card = document.getElementById('recommendWorkoutCard');
+        const link = document.getElementById('recommendWorkoutLink');
+        const reasonsEl = document.getElementById('recommendWorkoutReasons');
+        const metaEl = document.getElementById('recommendWorkoutMeta');
+        if (!btn || !card || !link || !reasonsEl || !metaEl) return;
+
+        const setLoading = (loading) => {
+            btn.disabled = loading;
+            if (loading) {
+                btn.dataset.originalLabel = btn.dataset.originalLabel || btn.innerHTML;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Thinking...';
+            } else if (btn.dataset.originalLabel) {
+                btn.innerHTML = btn.dataset.originalLabel;
+            }
+        };
+
+        btn.addEventListener('click', async () => {
+            setLoading(true);
+            try {
+                const res = await fetch('/api/recommend-workout', { credentials: 'same-origin' });
+                const data = await res.json();
+                if (!res.ok || !data || !data.ok) {
+                    throw new Error(data?.error || 'Unable to get recommendation');
+                }
+
+                const category = data.category;
+                const dayId = data.day_id;
+                const url = data.url;
+                const label = data.label;
+                const reasons = Array.isArray(data.reasons) ? data.reasons : [];
+                const warning = data.warning;
+                const source = data.source;
+
+                reasonsEl.innerHTML = '';
+                for (const r of reasons) {
+                    const li = document.createElement('li');
+                    li.textContent = r;
+                    reasonsEl.appendChild(li);
+                }
+
+                if (warning || source) {
+                    metaEl.style.display = 'block';
+                    metaEl.textContent = warning || (source === 'fallback' ? 'Fallback suggestion' : '');
+                } else {
+                    metaEl.style.display = 'none';
+                    metaEl.textContent = '';
+                }
+
+                link.style.display = 'block';
+                link.href = url;
+                link.textContent = (label && String(label).trim())
+                    ? String(label).trim()
+                    : `${String(category).toUpperCase()} • DAY ${dayId}`;
+                card.style.display = 'block';
+
+                const y = card.getBoundingClientRect().top + window.scrollY - 120;
+                window.scrollTo({ top: y, behavior: 'smooth' });
+            } catch (e) {
+                card.style.display = 'none';
+                metaEl.style.display = 'none';
+                metaEl.textContent = '';
+                alert('Unable to suggest a workout right now. Please try again.');
+            } finally {
+                setLoading(false);
+            }
+        });
+    })();
+</script>
+
+<script>
+    (function() {
+        const mainCard = document.querySelector('.dashboard-main-card');
+        const recentCard = document.querySelector('.recent-workouts-card');
+        if (!mainCard || !recentCard) return;
+
+        const syncHeight = () => {
+            if (window.innerWidth >= 992) {
+                const height = mainCard.offsetHeight;
+                if (height) {
+                    recentCard.style.height = `${height}px`;
+                }
+            } else {
+                recentCard.style.height = 'auto';
+                recentCard.style.maxHeight = 'none';
+            }
+        };
+
+        if ('ResizeObserver' in window) {
+            const observer = new ResizeObserver(syncHeight);
+            observer.observe(mainCard);
+        }
+        
+        window.addEventListener('resize', syncHeight);
+        window.addEventListener('load', syncHeight);
+        setTimeout(syncHeight, 100);
+    })();
+</script>
+
+<script>
+    (function() {
+        const list = document.querySelector('.recent-workouts-list');
+        if (!list) return;
+        let scrollTimeout = null;
+
+        const markScrolling = () => {
+            list.classList.add('is-scrolling');
+            if (scrollTimeout) {
+                clearTimeout(scrollTimeout);
+            }
+            scrollTimeout = setTimeout(() => {
+                list.classList.remove('is-scrolling');
+            }, 120);
+        };
+
+        list.addEventListener('scroll', markScrolling, { passive: true });
+
+        list.addEventListener('touchend', () => {
+            if (scrollTimeout) {
+                clearTimeout(scrollTimeout);
+            }
+            list.classList.remove('is-scrolling');
+        });
+
+        list.addEventListener('touchcancel', () => {
+            if (scrollTimeout) {
+                clearTimeout(scrollTimeout);
+            }
+            list.classList.remove('is-scrolling');
+        });
+    })();
+</script>
+{% endblock %}

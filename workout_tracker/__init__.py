@@ -1,0 +1,143 @@
+import os
+import secrets
+import urllib.parse
+import threading
+import time
+from datetime import datetime
+
+from flask import Flask, render_template, send_from_directory, jsonify, request
+from flask_login import LoginManager
+from flask_mail import Mail
+from flask_wtf.csrf import CSRFProtect, CSRFError
+
+from config import Config
+from models import Session, User, initialize_database
+from services.email_service import EmailService
+from services.email_queue import email_queue
+from utils.logger import logger
+
+from .routes.admin import register_admin_routes
+from .routes.auth import register_auth_routes
+from .routes.plans import register_plan_routes
+from .routes.stats import register_stats_routes
+from .routes.workouts import register_workout_routes
+
+
+def create_app(config_object=Config, init_db: bool = True):
+    base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
+    app = Flask(
+        __name__,
+        template_folder=os.path.join(base_dir, 'templates'),
+        static_folder=os.path.join(base_dir, 'static'),
+    )
+    app.config.from_object(config_object)
+
+    if not app.config.get('SECRET_KEY'):
+        if app.config.get('TESTING') or app.config.get('DEBUG'):
+            app.config['SECRET_KEY'] = secrets.token_urlsafe(32)
+        else:
+            raise RuntimeError('SECRET_KEY must be set in the environment for production')
+    app.secret_key = app.config['SECRET_KEY']
+
+    app.config.setdefault('WTF_CSRF_ENABLED', bool(getattr(config_object, 'ENABLE_CSRF', False)))
+    if app.config.get('WTF_CSRF_ENABLED'):
+        CSRFProtect(app)
+
+    @app.context_processor
+    def inject_feature_flags():
+        return {
+            'ENABLE_CSRF': bool(app.config.get('WTF_CSRF_ENABLED')),
+        }
+
+    if init_db:
+        try:
+            initialize_database()
+        except Exception as exc:
+            logger.critical(f"Database initialization failed: {exc}", exc_info=True)
+            raise
+
+    login_manager = LoginManager()
+    login_manager.init_app(app)
+    login_manager.login_view = 'login'
+    login_manager.login_message = None
+
+    @login_manager.user_loader
+    def load_user(user_id):
+        try:
+            return Session.query(User).get(int(user_id))
+        except Exception:
+            return None
+
+    mail = Mail(app)
+    email_service = EmailService(mail)
+
+    # Start email queue processor in background
+    def process_email_queue():
+        while True:
+            try:
+                with app.app_context():
+                    email_queue.process_queue(email_service)
+                    email_queue.cleanup_old_files()
+            except Exception as e:
+                logger.error(f"Email queue processing error: {e}", exc_info=True)
+            time.sleep(30)  # Process queue every 30 seconds
+
+    if not app.config.get('TESTING'):  # Don't start background thread in tests
+        threading.Thread(target=process_email_queue, daemon=True).start()
+
+    register_auth_routes(app, email_service)
+    register_admin_routes(app)
+    register_workout_routes(app)
+    register_stats_routes(app)
+    register_plan_routes(app)
+
+    @app.template_filter('url_encode')
+    def url_encode_filter(s):
+        return urllib.parse.quote(str(s))
+
+    @app.template_filter('format_date')
+    def format_date_filter(date_obj):
+        if isinstance(date_obj, datetime):
+            return date_obj.strftime('%Y-%m-%d')
+        return str(date_obj)
+
+    @app.route('/favicon.ico')
+    def favicon():
+        favicon_path = os.path.join(app.static_folder, 'favicon.ico')
+        if os.path.exists(favicon_path):
+            return send_from_directory(app.static_folder, 'favicon.ico')
+        return '', 204
+
+    @app.teardown_appcontext
+    def shutdown_session(exception=None):
+        Session.remove()
+
+    @app.errorhandler(404)
+    def not_found(error):
+        return render_template('error.html', error_code=404, error_message="Page not found"), 404
+
+    @app.errorhandler(CSRFError)
+    def handle_csrf_error(error):
+        try:
+            if request.path.startswith('/api/'):
+                return (
+                    jsonify({
+                        'ok': False,
+                        'error': 'CSRF token missing or invalid. Refresh the page and try again.',
+                    }),
+                    400,
+                )
+        except Exception:
+            pass
+        return render_template('error.html', error_code=400, error_message="Invalid request"), 400
+
+    @app.errorhandler(500)
+    def internal_error(error):
+        logger.error(f"Internal server error: {error}", exc_info=True)
+        Session.rollback()
+        return (
+            render_template('error.html', error_code=500, error_message="Internal server error"),
+            500,
+        )
+
+    return app
